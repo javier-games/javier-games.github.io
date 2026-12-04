@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Javier García — Game Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Micro+5&family=DotGothic16&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- favicon: JG on the paper (files in apps/room/static, shared by the screen site) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+</head>
+<body>
+<!-- Laid out on a fixed 1952 x 992 canvas, the size of the terminal's screen (MonitorScreen.ts); scaled to fit when opened
+     on its own. The sections (.slide) are switched from the menu in the aside (screen.js). -->
+<div class="canvas" id="canvas">
+
+    <!-- F1 · profile -->
+    <section class="slide">
+        <div class="box file">
+            <div class="photo"><img src="img/photo.webp" alt="Javier García"></div>
+            <i class="corner tl" style="left:18px;top:44px"></i><i class="corner tr" style="left:322px;top:44px"></i>
+            <i class="corner bl" style="left:18px;top:348px"></i><i class="corner br" style="left:322px;top:348px"></i>
+            <div class="fields">
+                <div class="f-name">Javier García</div>
+                <div class="f-role">GAME DEVELOPER</div>
+                <div class="f-status"><span class="led"></span>&nbsp; ONLINE</div>
+            </div>
+        </div>
+        <div class="box map"><canvas id="globe" width="300" height="300"></canvas></div>
+        <div class="exp" id="exp"><span class="lab">Experience</span><ol id="exp-list"></ol></div>
+        <div class="kf" id="kf"></div>
+        <svg class="kf-link" id="kf-link" viewBox="0 0 1952 992" preserveAspectRatio="none"></svg>
+
+        <div class="aside-body">
+            <div class="ab" style="top:0"><span class="lab">Contact</span>
+                <a class="link" href="mailto:contact@javier.games"><span><b>EMAIL</b><small>contact@javier.games</small></span><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v9H2zM2 3.5l6 5 6-5"/></svg></a></div>
+            <div class="ab" style="top:124px"><span class="lab">External</span></div>
+            <nav class="links" id="links"></nav>
+        </div>
+    </section>
+
+    <!-- F2 · reel: the Vimeo reel behind the CRT treatment; our own controls drive it through the Player API -->
+    <section class="slide" hidden>
+        <div class="box player">
+            <div class="vbox mono" id="vbox">
+                <iframe id="reel" src="https://player.vimeo.com/video/798235214?autoplay=1&amp;muted=1&amp;loop=1&amp;controls=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" allow="autoplay; fullscreen" title="Demo reel"></iframe>
+                <i class="tint"></i><i class="scan"></i><i class="vig"></i>
+                <div class="fbar" id="fbar"><div class="fb-scrub" id="fb-scrub"></div><span class="fb-tc" id="fb-tc">0:00:00 / 0:00:00</span><button data-k="k-back" title="Back 10 s">◀◀</button><button data-k="k-play" id="fb-play" title="Play / pause">❚❚</button><button data-k="k-fwd" title="Forward 10 s">▶▶</button><button class="fb-snd" id="fb-snd">MUTED</button><button class="fs fb-exit" title="Leave fullscreen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5V6H2.5M10 2.5V6h3.5M6 13.5V10H2.5M10 13.5V10h3.5"/></svg></button></div>
+                <div class="osd"><span class="rec" id="osd-state">PLAY</span></div>
+            </div>
+            <i class="vcorner" style="left:18px;top:46px;border-right:0;border-bottom:0"></i><i class="vcorner" style="left:1168px;top:46px;border-left:0;border-bottom:0"></i>
+            <i class="vcorner" style="left:18px;top:692px;border-right:0;border-top:0"></i><i class="vcorner" style="left:1168px;top:692px;border-left:0;border-top:0"></i>
+            <div class="vu" id="vu"><div class="ch"></div><div class="ch"></div></div>
+            <div class="vu-lab lab"><span>L</span><span>R</span></div>
+            <div class="scrub" id="scrub"></div>
+        </div>
+        <div class="aside-body"><span class="lab">Controls</span>
+            <div class="ab tc-row" style="top:44px"><div class="tc" id="tc"></div><span class="dim tc-of">/ <span id="dur">0:00:00</span></span></div>
+            <div class="ab" style="top:116px"><div class="keys"><button id="k-back" title="Back 10 s">◀◀</button><button id="k-play" class="is-on" title="Play / pause">❚❚</button><button id="k-stop" title="Stop">■</button><button id="k-fwd" title="Forward 10 s">▶▶</button></div></div>
+            <div class="ab" style="top:192px"><span class="lab">Display</span><div class="ctl"><div class="seg" id="mode"><button class="is-on" data-m="mono">MONO</button><button data-m="color">COLOUR</button></div><button class="fs" title="Fullscreen"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="fs-in" d="M2.5 6V2.5H6M13.5 6V2.5H10M2.5 10v3.5H6M13.5 10v3.5H10"/><path class="fs-out" d="M6 2.5V6H2.5M10 2.5V6h3.5M6 13.5V10H2.5M10 13.5V10h3.5"/></svg>FULLSCREEN</button></div></div>
+            <div class="ab" style="top:284px"><div class="ctl">
+                <div class="cell c-left"><span class="lab">Audio</span><div class="seg" id="snd"><button class="is-on" data-s="0">MUTED</button><button data-s="1">SOUND</button></div></div>
+                <div class="cell c-right"><span class="lab">Source</span><a class="src" href="https://vimeo.com/798235214" target="_blank" rel="noopener">OPEN VIMEO <svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 7.5 8.5M11.5 9.5v4h-9v-9h4"/></svg></a></div>
+            </div></div>
+        </div>
+    </section>
+
+    <!-- the aside: the date and time on its top edge, the sections, then the open section's own panel (.aside-body) -->
+    <div class="box aside">
+        <div class="stamp dim" id="stamp"></div>
+        <nav class="menu" id="menu"><button data-go="0"><b>F1</b>PROFILE</button><button data-go="1"><b>F2</b>REEL</button></nav>
+    </div>
+</div>
+<script src="bridge.js"></script>
+<script src="screen.js"></script>
+<script src="land.js"></script>
+<script src="globe.js"></script>
+<script src="profile.js"></script>
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script src="reel.js"></script>
+</body>
+</html>

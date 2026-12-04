@@ -1,0 +1,55 @@
+{
+    "_about": "Projects per company. YouTube links need nothing else: the page takes the frames from the video id at runtime (YouTube's stills at 25, 50 and 75 % and the cover). X does not let other sites read a post's media from the browser, so an X link lists its frames (the video's cover).",
+    "Limit Break": [
+        {
+            "title": "Puzzle Panic: limited test launch",
+            "url": "https://x.com/gabrielleydon/status/2044250826848539067",
+            "frames": [
+                "https://pbs.twimg.com/amplify_video_thumb/2044250740382937088/img/AYdH3Nv0Iyo2cgj2.jpg"
+            ]
+        },
+        {
+            "title": "Puzzle Panic: preview",
+            "url": "https://x.com/gabrielleydon/status/2044251590329282740",
+            "frames": [
+                "https://pbs.twimg.com/amplify_video_thumb/2044251439112019968/img/PTHKH7iiTrZYTXsv.jpg"
+            ]
+        }
+    ],
+    "Cellid": [
+        {
+            "title": "Payments with AR glasses",
+            "url": "https://www.youtube.com/watch?v=Wj7ih1U0btQ"
+        },
+        {
+            "title": "Waveguide technology",
+            "url": "https://www.youtube.com/watch?v=z0cH8x9REKw"
+        }
+    ],
+    "Pretia Technologies": [
+        {
+            "title": "Pretia 3D Scanner app",
+            "url": "https://www.youtube.com/watch?v=DjTPSrVFx3c"
+        },
+        {
+            "title": "Meta Assist: AR remote support",
+            "url": "https://www.youtube.com/watch?v=ELC7Moo5lEQ"
+        }
+    ],
+    "Fundación Capital": [
+        {
+            "title": "LISTA 2022",
+            "url": "https://www.youtube.com/watch?v=W1kXGOcAgSY"
+        },
+        {
+            "title": "LISTA 4.0",
+            "url": "https://www.youtube.com/watch?v=gLGQ_bTs7sA"
+        }
+    ],
+    "Ncite": [
+        {
+            "title": "Vikidz",
+            "url": "https://www.youtube.com/watch?v=7WdIxJnSFf0"
+        }
+    ]
+}
